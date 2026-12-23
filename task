@@ -1,0 +1,167 @@
+1.
+
+import java.util.Scanner;
+
+class TravelExpense {
+    double calculateExpense(int distance) {
+        return distance * 12.0;
+    }
+
+    double calculateExpense(int distance, int days) {
+        return distance * 12.0 + days * 1500.0;
+    }
+
+    double calculateExpense(int distance, int days, int persons) {
+        return distance * 12.0 + days * 1500.0 + persons * days * 500.0;
+    }
+
+    double calculateDiscount(double amount) {
+        return amount >= 10000 ? amount * 0.10 : 0.0;
+    }
+
+    double calculateFinalAmount(double amount) {
+        return amount - calculateDiscount(amount);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+        int distance = sc.nextInt();
+
+        TravelExpense obj = new TravelExpense();
+        double amount = 0;
+
+        if (t == 1) {
+            amount = obj.calculateExpense(distance);
+        } else if (t == 2) {
+            int days = sc.nextInt();
+            amount = obj.calculateExpense(distance, days);
+        } else if (t == 3) {
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+            amount = obj.calculateExpense(distance, days, persons);
+        }
+
+        double discount = obj.calculateDiscount(amount);
+        double finalAmount = obj.calculateFinalAmount(amount);
+
+        System.out.printf("%.2f%n", amount);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", finalAmount);
+
+        sc.close();
+    }
+}
+
+
+
+2.
+import java.util.Scanner;
+
+class Warehouse {
+    private int capacity;
+    private int currentStock;
+    private int successfulDeliveries;
+    private int rejectedDeliveries;
+
+    Warehouse(int capacity, int currentStock) {
+        this.capacity = capacity;
+        this.currentStock = currentStock;
+        successfulDeliveries = 0;
+        rejectedDeliveries = 0;
+    }
+
+    boolean addStock(int quantity) {
+        return processDelivery(quantity);
+    }
+
+    boolean addStock(int boxes, int productsPerBox) {
+        long total = (long) boxes * productsPerBox;
+        return processDelivery(total);
+    }
+
+    boolean addStock(int[] quantities) {
+        long total = 0;
+
+        for (int quantity : quantities) {
+            total += quantity;
+        }
+
+        return processDelivery(total);
+    }
+
+    private boolean processDelivery(long quantity) {
+        if (quantity <= capacity - (long) currentStock) {
+            currentStock += (int) quantity;
+            successfulDeliveries++;
+            return true;
+        } else {
+            rejectedDeliveries++;
+            return false;
+        }
+    }
+
+    int getAvailableSpace() {
+        return capacity - currentStock;
+    }
+
+    void displaySummary() {
+        System.out.println(currentStock);
+        System.out.println(getAvailableSpace());
+        System.out.println(successfulDeliveries + " " + rejectedDeliveries);
+    }
+}
+
+
+3.
+import java.util.Scanner;
+
+class Candidate {
+    String candidateName;
+    double finalScore;
+
+    Candidate(String candidateName, double finalScore) {
+        this.candidateName = candidateName;
+        this.finalScore = finalScore;
+    }
+}
+
+class RecruitmentEvaluator {
+
+    double evaluate(int technical) {
+        return technical;
+    }
+
+    double evaluate(int technical, int communication) {
+        return technical * 0.70 + communication * 0.30;
+    }
+
+    double evaluate(int technical, int communication, int practical) {
+        return technical * 0.50 + communication * 0.20 + practical * 0.30;
+    }
+
+    double evaluate(Candidate[] candidates) {
+        double total = 0;
+
+        for (Candidate c : candidates) {
+            total += c.finalScore;
+        }
+
+        return total / candidates.length;
+    }
+
+    String determineStatus(double score) {
+        if (score >= 85) {
+            return "Excellent";
+        } else if (score >= 70) {
+            return "Selected";
+        } else if (score >= 50) {
+            return "Waiting List";
+        } else {
+            return "Rejected";
+        }
+    }
+}
